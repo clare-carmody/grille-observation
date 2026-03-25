@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grille d'observation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-mark">G</div>
+        <div>
+          <h1>Grille d'observation</h1>
+          <p class="subtitle">Comportements &amp; contextes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btn-history" onclick="showHistory()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          Entrées
+          <span class="badge" id="entry-count">0</span>
+        </button>
+        <button class="btn btn-primary" onclick="showForm()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Nouvelle observation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FORM VIEW -->
+  <div id="view-form" class="view active">
+    <div class="form-card">
+      <div class="form-progress">
+        <div class="progress-steps">
+          <div class="step active" data-step="1"><span>1</span> Contexte</div>
+          <div class="step" data-step="2"><span>2</span> Comportement</div>
+          <div class="step" data-step="3"><span>3</span> Réponse</div>
+          <div class="step" data-step="4"><span>4</span> Analyse</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <form id="obs-form" novalidate>
+
+        <!-- STEP 1: Contexte -->
+        <div class="form-step active" data-step="1">
+          <div class="step-header">
+            <div class="step-icon step-icon-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div>
+              <h2>Contexte</h2>
+              <p>Quand et où s'est passée l'observation ?</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-date">Date &amp; heure <span class="req">*</span></label>
+            <input type="datetime-local" id="f-date" name="date" required>
+          </div>
+
+          <div class="field-group">
+            <label>Lieu / Moment <span class="req">*</span></label>
+            <div class="chip-grid" id="chips-lieu">
+              <button type="button" class="chip" data-value="Maison maman">Maison maman</button>
+              <button type="button" class="chip" data-value="Maison papa">Maison papa</button>
+              <button type="button" class="chip" data-value="Cantine">Cantine</button>
+              <button type="button" class="chip" data-value="Classe">Classe</button>
+              <button type="button" class="chip" data-value="Cour de récré">Cour de récré</button>
+              <button type="button" class="chip" data-value="BCD">BCD</button>
+              <button type="button" class="chip" data-value="Transition">Transition</button>
+              <button type="button" class="chip" data-value="Autre">Autre</button>
+            </div>
+            <input type="hidden" id="f-lieu" name="lieu" required>
+          </div>
+
+          <div class="field-group">
+            <label>Antécédents <span class="req">*</span> <span class="hint">Plusieurs choix possibles</span></label>
+            <div class="chip-grid" id="chips-ante">
+              <button type="button" class="chip multi" data-value="Transition">Transition</button>
+              <button type="button" class="chip multi" data-value="Contrainte">Contrainte</button>
+              <button type="button" class="chip multi" data-value="Conflit">Conflit</button>
+              <button type="button" class="chip multi" data-value="Attente">Attente</button>
+              <button type="button" class="chip multi" data-value="Bruit">Bruit</button>
+              <button type="button" class="chip multi" data-value="Fatigue">Fatigue</button>
+              <button type="button" class="chip multi" data-value="Imprévu">Imprévu</button>
+              <button type="button" class="chip multi" data-value="Autre">Autre</button>
+            </div>
+            <input type="hidden" id="f-ante" name="antecedents" required>
+          </div>
+
+          <div class="field-group">
+            <label for="f-personnes">Personnes concernées</label>
+            <input type="text" id="f-personnes" name="personnes" placeholder="Ex: M. Dubois, Léa, groupe classe…">
+          </div>
+        </div>
+
+        <!-- STEP 2: Comportement -->
+        <div class="form-step" data-step="2">
+          <div class="step-header">
+            <div class="step-icon step-icon-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <h2>Comportement</h2>
+              <p>Que s'est-il passé exactement ?</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Type de comportement <span class="req">*</span></label>
+            <div class="chip-grid" id="chips-comport">
+              <button type="button" class="chip chip-behavior" data-value="Mordre">
+                <span class="chip-emoji">🦷</span> Mordre
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Taper">
+                <span class="chip-emoji">✊</span> Taper
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Faire le chat">
+                <span class="chip-emoji">🐱</span> Faire le chat
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Griffer">
+                <span class="chip-emoji">💅</span> Griffer
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Jet d'objets">
+                <span class="chip-emoji">🎯</span> Jet d'objets
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Refus consigne/figer">
+                <span class="chip-emoji">🛑</span> Refus/figer
+              </button>
+              <button type="button" class="chip chip-behavior" data-value="Autre">
+                <span class="chip-emoji">➕</span> Autre
+              </button>
+            </div>
+            <input type="hidden" id="f-comport" name="comportement" required>
+          </div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label>Intensité <span class="req">*</span></label>
+              <div class="intensity-selector" id="intensity-selector">
+                <button type="button" class="intensity-btn" data-value="1: léger">
+                  <span class="intensity-dot dot-1"></span>
+                  <span class="intensity-label">Léger</span>
+                </button>
+                <button type="button" class="intensity-btn" data-value="2: moyen">
+                  <span class="intensity-dot dot-2"></span>
+                  <span class="intensity-label">Moyen</span>
+                </button>
+                <button type="button" class="intensity-btn" data-value="3: fort">
+                  <span class="intensity-dot dot-3"></span>
+                  <span class="intensity-label">Fort</span>
+                </button>
+              </div>
+              <input type="hidden" id="f-intensite" name="intensite" required>
+            </div>
+
+            <div class="field-group">
+              <label>Durée <span class="req">*</span></label>
+              <div class="chip-grid chip-grid-col" id="chips-duree">
+                <button type="button" class="chip" data-value="<1 min">&lt; 1 min</button>
+                <button type="button" class="chip" data-value="1–5 min">1 – 5 min</button>
+                <button type="button" class="chip" data-value=">5 min">&gt; 5 min</button>
+              </div>
+              <input type="hidden" id="f-duree" name="duree" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Réaction -->
+        <div class="form-step" data-step="3">
+          <div class="step-header">
+            <div class="step-icon step-icon-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h2>Réaction de l'adulte</h2>
+              <p>Comment avez-vous répondu ?</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Type de réaction <span class="req">*</span></label>
+            <div class="chip-grid" id="chips-reaction">
+              <button type="button" class="chip" data-value="Parole">Parole</button>
+              <button type="button" class="chip" data-value="Isolement">Isolement</button>
+              <button type="button" class="chip" data-value="Ignorer">Ignorer</button>
+              <button type="button" class="chip" data-value="Retrait objet">Retrait objet</button>
+              <button type="button" class="chip" data-value="Apaisement">Apaisement</button>
+              <button type="button" class="chip" data-value="Redirection">Redirection</button>
+              <button type="button" class="chip" data-value="Retrait privilège">Retrait privilège</button>
+              <button type="button" class="chip" data-value="Autre">Autre</button>
+            </div>
+            <input type="hidden" id="f-reaction" name="reaction" required>
+          </div>
+        </div>
+
+        <!-- STEP 4: Analyse -->
+        <div class="form-step" data-step="4">
+          <div class="step-header">
+            <div class="step-icon step-icon-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div>
+              <h2>Analyse</h2>
+              <p>Hypothèses sur la fonction du comportement</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Fonction supposée <span class="req">*</span></label>
+            <div class="chip-grid" id="chips-fonction">
+              <button type="button" class="chip chip-function" data-value="Attention">
+                <span>Attention</span>
+                <small>cherche à attirer</small>
+              </button>
+              <button type="button" class="chip chip-function" data-value="Éviter/fuir">
+                <span>Éviter / fuir</span>
+                <small>fuite d'une tâche</small>
+              </button>
+              <button type="button" class="chip chip-function" data-value="Émotion">
+                <span>Émotion</span>
+                <small>régulation émotionnelle</small>
+              </button>
+              <button type="button" class="chip chip-function" data-value="Sensoriel">
+                <span>Sensoriel</span>
+                <small>besoin sensoriel</small>
+              </button>
+              <button type="button" class="chip chip-function" data-value="Fatigue/maladie">
+                <span>Fatigue / maladie</span>
+                <small>état physique</small>
+              </button>
+              <button type="button" class="chip chip-function" data-value="Autre">
+                <span>Autre</span>
+                <small>à préciser</small>
+              </button>
+            </div>
+            <input type="hidden" id="f-fonction" name="fonction" required>
+          </div>
+
+          <div class="field-group">
+            <label for="f-commentaires">Commentaires</label>
+            <textarea id="f-commentaires" name="commentaires" rows="3" placeholder="Notes supplémentaires, hypothèses, contexte particulier…"></textarea>
+          </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="btn-prev" onclick="prevStep()" style="display:none">
+            ← Précédent
+          </button>
+          <div class="nav-spacer"></div>
+          <button type="button" class="btn btn-primary" id="btn-next" onclick="nextStep()">
+            Suivant →
+          </button>
+          <button type="submit" class="btn btn-submit" id="btn-submit" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Enregistrer
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div id="view-history" class="view">
+    <div class="history-header">
+      <button class="btn btn-ghost" onclick="showForm()">← Retour</button>
+      <h2>Entrées enregistrées</h2>
+      <button class="btn btn-ghost" id="btn-export" onclick="exportCSV()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exporter CSV
+      </button>
+    </div>
+    <div id="history-list"></div>
+    <div class="history-empty" id="history-empty">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <p>Aucune entrée pour l'instant</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-msg">Observation enregistrée !</span>
+  </div>
+
+  <!-- CONFIG MODAL -->
+  <div class="modal-overlay" id="modal-config" onclick="handleModalClick(event)">
+    <div class="modal">
+      <h3>Configuration Google Sheets</h3>
+      <p>Collez l'URL de votre Apps Script pour envoyer les données vers Google Sheets.</p>
+      <div class="field-group">
+        <label for="sheets-url">URL Apps Script</label>
+        <input type="url" id="sheets-url" placeholder="https://script.google.com/macros/s/…/exec">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeConfig()">Annuler</button>
+        <button class="btn btn-primary" onclick="saveConfig()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
